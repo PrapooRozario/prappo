@@ -230,10 +230,7 @@ export default function NavClient({ navLinks }: NavClientProps) {
             className="flex flex-col border-t border-b"
             style={{ borderColor: "var(--theme-line-subtle)" }}
           >
-            {[
-              ...navLinks,
-              { label: "Admin", href: "/admin/dashboard" },
-            ].map(({ label, href }, idx) => (
+            {navLinks.map(({ label, href }, idx) => (
               <Link
                 key={href}
                 href={href}

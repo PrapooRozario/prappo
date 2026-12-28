@@ -108,15 +108,6 @@ export function FooterClient({
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/admin/dashboard"
-                  className="transition-opacity duration-200 hover:opacity-100 opacity-75"
-                  style={{ color: "var(--theme-accent)" }}
-                >
-                  {lang === "bn" ? "অ্যাডমিন" : "Admin"}
-                </Link>
-              </li>
             </ul>
           </div>
 

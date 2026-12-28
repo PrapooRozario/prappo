@@ -7,7 +7,6 @@ import {
   Home,
   Briefcase,
   User,
-  LayoutDashboard,
   Palette,
   Languages,
   Mail,
@@ -91,17 +90,6 @@ export function CommandPalette() {
         icon: <User className="w-4 h-4" />,
         run: () => {
           router.push("/about");
-          close();
-        },
-      },
-      {
-        id: "nav-admin",
-        group: lang === "bn" ? "নেভিগেশন" : "Navigate",
-        label: lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Open Admin Dashboard",
-        hint: "/admin",
-        icon: <LayoutDashboard className="w-4 h-4" />,
-        run: () => {
-          router.push("/admin/dashboard");
           close();
         },
       },

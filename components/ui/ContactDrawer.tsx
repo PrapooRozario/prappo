@@ -139,8 +139,8 @@ export function ContactDrawer() {
                 style={{ color: "var(--theme-muted)" }}
               >
                 {lang === "bn"
-                  ? "ধন্যবাদ! আপনার বার্তাটি অ্যাডমিন ড্যাশবোর্ডের ইনবক্সে যুক্ত হয়েছে।"
-                  : "Thanks for reaching out. Your note is now visible in the Admin Inbox."}
+                  ? "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পৌঁছেছে।"
+                  : "Thanks for reaching out. I'll get back to you soon."}
               </p>
             </div>
             <button
