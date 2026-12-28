@@ -1,0 +1,31 @@
+# Prappo Rozario
+
+> Full-stack web developer and creative engineer based in Dhaka, Bangladesh (GMT+6), specializing in the MERN stack, Next.js, TypeScript, and bilingual (English & Bangla) web applications.
+
+## Core Pages
+- [Home](https://prapporozario.vercel.app/): Overview, selected work showcase, and technology stack.
+- [Work Archive](https://prapporozario.vercel.app/work): Filterable portfolio archive with full case studies, roles, stacks, and outcomes.
+- [About](https://prapporozario.vercel.app/about): Biography, engineering philosophy, expertise, verified credentials, and frequently asked questions.
+- [Full Knowledge File](https://prapporozario.vercel.app/llms-full.txt): Expanded machine-readable portfolio dossier.
+
+## Primary Expertise
+- Full-Stack Web Applications (Next.js, React 19, TypeScript, Node.js, Express)
+- Databases & APIs (MongoDB, PostgreSQL, Supabase, Redis, REST, GraphQL)
+- Design Systems & Interactive UI (Tailwind CSS, Radix UI, GSAP)
+- Bilingual Localization (English & Bengali / বাংলা)
+- Web Performance, SEO, GEO & AEO Architecture
+
+## Selected Projects
+- **Architect Commerce** (2026, Full-Stack): Headless Next.js storefront — 380ms median LCP, +34% checkout completion.
+- **Metro Pulse Dhaka** (2026, Web App): Real-time Dhaka metro route explorer comparing 140+ connections offline.
+- **Monograph Grid System** (2025, Design System): 42 accessible Swiss-grid React primitives.
+- **Vektor Telemetry** (2025, Full-Stack): Privacy-first analytics handling 2.4M+ monthly events under 90ms p95 latency.
+- **Dial One Studio** (2025, Creative Web): Interactive audio controller launch experience with Web Audio API & 60fps scroll choreography.
+- **Draftline Workspace** (2024, Web App): Distraction-free local-first markdown workspace with cloud sync.
+
+## Contact & Profiles
+- Email: hi@prappo.com
+- Location: Dhaka, Bangladesh (GMT+6)
+- GitHub: https://github.com/PrapooRozario
+- LinkedIn: https://linkedin.com/in/prappo-rozario
+- Availability: Open for select freelance projects and remote full-time roles worldwide.

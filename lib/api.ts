@@ -27,6 +27,7 @@ export async function apiFetchClient(endpoint: string, options: RequestInit = {}
 }
 
 export async function fetchProjects() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/projects`, { next: { tags: ["projects"] } });
   if (!res.ok) throw new Error("Failed to fetch projects");
   return res.json();
@@ -38,42 +39,49 @@ export async function fetchProjectBySlug(slug: string) {
 }
 
 export async function fetchCertificates() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/certificates`, { next: { tags: ["certificates"] } });
   if (!res.ok) throw new Error("Failed to fetch certificates");
   return res.json();
 }
 
 export async function fetchTechCategories() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/tech/categories`, { next: { tags: ["tech-categories"] } });
   if (!res.ok) throw new Error("Failed to fetch tech categories");
   return res.json();
 }
 
 export async function fetchTechItems() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/tech/items`, { next: { tags: ["tech-items"] } });
   if (!res.ok) throw new Error("Failed to fetch tech items");
   return res.json();
 }
 
 export async function fetchNavLinks() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/nav-links`, { next: { tags: ["nav-links"] } });
   if (!res.ok) throw new Error("Failed to fetch nav links");
   return res.json();
 }
 
 export async function fetchSocialLinks() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/social-links`, { next: { tags: ["social-links"] } });
   if (!res.ok) throw new Error("Failed to fetch social links");
   return res.json();
 }
 
 export async function fetchExpertise() {
+  if (!API_BASE_URL) return [];
   const res = await fetch(`${API_BASE_URL}/expertise`, { next: { tags: ["expertise"] } });
   if (!res.ok) throw new Error("Failed to fetch expertise");
   return res.json();
 }
 
 export async function fetchSiteContent() {
+  if (!API_BASE_URL) return {};
   const res = await fetch(`${API_BASE_URL}/site-content`, { next: { tags: ["site-content"] } });
   if (!res.ok) throw new Error("Failed to fetch site content");
   return res.json();

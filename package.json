@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "next dev --webpack -p 3000 -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^6.0.1",
+    "@fontsource/hind-siliguri": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^5.2.7",
     "@gsap/react": "^2.1.2",
     "@radix-ui/react-slot": "^1.2.4",

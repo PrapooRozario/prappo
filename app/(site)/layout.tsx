@@ -1,79 +1,64 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import "../globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { InitialLoader } from "@/components/ui";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { ContactDrawer } from "@/components/ui/ContactDrawer";
+import { GlobalStructuredData } from "@/components/seo/StructuredData";
+import { getCertificates } from "@/lib/data/certificates";
 
-export const metadata: Metadata = {
-  title: "Prappo Rozario — Developer",
-  description:
-    "Prappo is a MERN stack developer focusing on creative digital products and full-stack experiences, located in Dhaka, Bangladesh.",
-  metadataBase: new URL("https://prapporozario.vercel.app"),
-  openGraph: {
-    title: "Prappo Rozario — Developer",
-    description:
-      "Prappo is a MERN stack developer focusing on creative digital products and full-stack experiences, located in Dhaka, Bangladesh.",
-    type: "website",
-  },
-};
+async function GlobalSchemaLoader() {
+  const certificates = await getCertificates();
+  return <GlobalStructuredData certificates={certificates} />;
+}
 
 function NavFallback() {
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-transparent pointer-events-none">
-      <div className="w-full px-[20px] pt-[20px]">
-        {/* Desktop */}
-        <div className="relative w-full hidden lg:grid lg:grid-cols-3 border border-black/10 h-[56px]">
-          <div className="border-r border-black/10 flex gap-2 items-center p-2">
-            <Skeleton height="2.5rem" width="6rem" className="rounded-full" />
-            <Skeleton height="2.5rem" width="6rem" className="rounded-full" />
-            <Skeleton height="2.5rem" width="6rem" className="rounded-full" />
-          </div>
-          <div className="border-r border-black/10 flex items-center px-2">
-            <Skeleton height="1.75rem" width="12rem" />
-          </div>
-          <div className="flex items-center px-2">
-            <Skeleton height="1.75rem" width="14rem" />
-          </div>
-        </div>
-
-        {/* Mobile */}
-        <div className="relative w-full grid grid-cols-1 lg:hidden border border-black/10 min-h-[52px]">
-          <div className="flex gap-2 items-center p-2">
-            <Skeleton height="2rem" width="5rem" className="rounded-full" />
-            <Skeleton height="2rem" width="5rem" className="rounded-full" />
-            <Skeleton height="2rem" width="5rem" className="rounded-full" />
-          </div>
-        </div>
-      </div>
-    </nav>
+    <header
+      className="fixed top-0 inset-x-0 z-50 h-16 md:h-[74px] backdrop-blur-md border-b"
+      style={{
+        backgroundColor: "var(--theme-canvas)",
+        borderColor: "var(--theme-line-subtle)",
+      }}
+    />
   );
 }
 
 function FooterFallback() {
-  return <Skeleton width="100%" height="10rem" margin="2.5rem 0 0 0" />;
+  return (
+    <footer
+      className="h-56 border-t"
+      style={{
+        backgroundColor: "var(--theme-surface)",
+        borderColor: "var(--theme-line-subtle)",
+      }}
+    />
+  );
 }
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased bg-white text-black" suppressHydrationWarning>
-        <Suspense fallback={<NavFallback />}>
-          <Nav />
-        </Suspense>
-        <InitialLoader />
-        <main className="px-[20px] pb-[20px]">
-          {children}
-        </main>
-        <Suspense fallback={<FooterFallback />}>
-          <Footer />
-        </Suspense>
-      </body>
-    </html>
+    <div
+      className="min-h-screen flex flex-col"
+      style={{ backgroundColor: "var(--theme-canvas)", color: "var(--theme-ink)" }}
+    >
+      <Suspense fallback={null}>
+        <GlobalSchemaLoader />
+      </Suspense>
+      <ScrollProgress />
+      <Suspense fallback={<NavFallback />}>
+        <Nav />
+      </Suspense>
+      <main className="flex-1 w-full">{children}</main>
+      <Suspense fallback={<FooterFallback />}>
+        <Footer />
+      </Suspense>
+      <CommandPalette />
+      <ContactDrawer />
+    </div>
   );
 }

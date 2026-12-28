@@ -1,23 +1,29 @@
-import "@/app/globals.css";
 import { Toast } from "@/components/ui";
 
 export const metadata = {
-  title: 'Admin Login',
-  description: 'Admin Portal',
-}
+  title: "Studio Admin",
+  description: "Portfolio management dashboard",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function AdminLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased bg-white text-black" suppressHydrationWarning>
-        {children}
-        <Toast />
-      </body>
-    </html>
-  )
+    <div
+      className="min-h-screen font-sans antialiased"
+      style={{
+        backgroundColor: "var(--theme-canvas)",
+        color: "var(--theme-ink)",
+      }}
+    >
+      {children}
+      <Toast />
+    </div>
+  );
 }
-

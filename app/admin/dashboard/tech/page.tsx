@@ -3,11 +3,18 @@ import { fetchTechCategories, fetchTechItems } from "@/lib/api";
 import TechClient from "./TechClient";
 
 async function TechLoader() {
-  const categoriesRes = await fetchTechCategories();
-  const itemsRes = await fetchTechItems();
-
-  const categories = categoriesRes?.data || categoriesRes || [];
-  const items = itemsRes?.data || itemsRes || [];
+  let categories = [];
+  let items = [];
+  try {
+    const [categoriesRes, itemsRes] = await Promise.all([
+      fetchTechCategories(),
+      fetchTechItems(),
+    ]);
+    categories = categoriesRes?.data || categoriesRes || [];
+    items = itemsRes?.data || itemsRes || [];
+  } catch (error) {
+    console.error("Error fetching tech stack:", error);
+  }
 
   return <TechClient initialCategories={categories} initialItems={items} />;
 }

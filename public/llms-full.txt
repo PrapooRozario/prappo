@@ -1,0 +1,82 @@
+# Prappo Rozario — Expanded Knowledge Dossier
+
+Name: Prappo Rozario
+Alternate Name: প্রাপ্পো রোজারিও
+Role: Full-Stack Developer & Creative Engineer
+Location: Dhaka, Bangladesh (Asia/Dhaka, GMT+6)
+Languages: English (en), Bengali / Bangla (bn)
+Email: hi@prappo.com
+GitHub: https://github.com/PrapooRozario
+LinkedIn: https://linkedin.com/in/prappo-rozario
+Canonical Website: https://prapporozario.vercel.app
+
+## Summary
+Prappo Rozario is a MERN and Next.js full-stack developer based in Dhaka, Bangladesh. He designs and engineers expressive digital products, reusable component libraries, and resilient backend APIs with a strong focus on speed, accessibility, and bilingual (English and Bangla) support.
+
+## Engineering Philosophy
+Good software feels inevitable — fast enough to vanish, structured enough to last, and expressive enough to be remembered.
+
+## Technology Stack
+- Frontend & Motion: Next.js, React 19, TypeScript, Tailwind CSS, GSAP, Framer Motion
+- Backend & APIs: Node.js, Express, REST APIs, GraphQL, JWT & OAuth, WebSockets
+- Data & Persistence: MongoDB, PostgreSQL, Supabase, Mongoose, Redis, Prisma
+- Design & Delivery: Figma, Git & GitHub, Docker, Vercel, CI/CD, Performance Audits
+
+## Case Studies
+1. Architect Commerce (2026) — Full-Stack
+   Role: Lead Full-Stack Engineer
+   Stack: Next.js, TypeScript, MongoDB, Stripe, Tailwind CSS
+   Summary: Headless storefront engineered for sub-second editorial shopping using Next.js App Router, streaming server components, and Stripe checkout pipelines.
+   Outcome: 380ms median LCP across catalog pages and +34% checkout completion after launch.
+
+2. Metro Pulse Dhaka (2026) — Web App
+   Role: Product Design & Engineering
+   Stack: React, Node.js, Express, Leaflet, PostgreSQL
+   Summary: Real-time urban route explorer and commuter companion mapping Dhaka metro corridors, fare matrices, and peak transfer intervals.
+   Outcome: Compares 140+ station-to-station connections with instant offline caching.
+
+3. Monograph Grid System (2025) — Design System
+   Role: Systems Architect
+   Stack: TypeScript, React 19, Radix UI, Tailwind v4, GSAP
+   Summary: Swiss-grid React component library and typographic token architecture built for creative studios shipping editorial websites and case studies.
+   Outcome: 42 accessible primitives cutting studio landing-page build time in half.
+
+4. Vektor Telemetry (2025) — Full-Stack
+   Role: Full-Stack Developer
+   Stack: Node.js, Express, MongoDB, Next.js, Redis
+   Summary: Privacy-first product analytics platform with real-time event ingestion, funnel breakdowns, and tabular reporting.
+   Outcome: Processes 2.4M+ monthly events under 90ms p95 query latency.
+
+5. Dial One Studio (2025) — Creative Web
+   Role: Creative Developer
+   Stack: Next.js, GSAP, Web Audio API, TypeScript
+   Summary: Interactive product launch showcase for a precision-machined studio audio controller pairing Web Audio synthesis previews with rotary dial physics.
+   Outcome: Featured across developer showcases with a 60fps mobile scroll experience.
+
+6. Draftline Workspace (2024) — Web App
+   Role: Solo Creator
+   Stack: React, TypeScript, Supabase, Tailwind CSS
+   Summary: Distraction-free markdown knowledge base and technical writing tool featuring instant keyboard command navigation and cloud synchronization.
+   Outcome: Instant local-first typing latency with keyboard-driven publishing workflow.
+
+## Credentials & Verified Learning
+- Complete Web Development Specialization — Programming Hero (2025)
+- Full-Stack Open: Modern Web Applications — University of Helsinki (2025)
+- JavaScript Algorithms & Data Structures — freeCodeCamp (2024)
+- MongoDB Node.js Developer Path — MongoDB University (2024)
+
+## Frequently Asked Questions
+Q: Who is Prappo Rozario?
+A: Prappo Rozario is a full-stack web developer based in Dhaka, Bangladesh specializing in the MERN stack, Next.js, TypeScript, and modern interface engineering.
+
+Q: What technologies does Prappo Rozario work with?
+A: React 19, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Supabase, Tailwind CSS, and GSAP.
+
+Q: Is Prappo Rozario available for freelance or remote work?
+A: Yes. Based in Dhaka (GMT+6), he is open to select freelance projects, product collaborations, and remote full-time engineering roles worldwide.
+
+Q: How can I hire or contact Prappo Rozario?
+A: Send a project inquiry through the website's Contact drawer or email hi@prappo.com with your goals, scope, and timeline.
+
+Q: Does Prappo build bilingual English and Bangla web applications?
+A: Yes. He builds responsive bilingual English and Bengali (বাংলা) web applications with proper typography, localization, and SEO metadata.

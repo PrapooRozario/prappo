@@ -1,56 +1,85 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import WorkGrid from "@/components/sections/WorkGrid";
 import TechStack from "@/components/sections/TechStack";
-import { Skeleton } from "@/components/ui/Skeleton";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  buildPageMetadata,
+} from "@/lib/seo";
+
+const homeMeta = buildPageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+});
+
+export const metadata: Metadata = {
+  ...homeMeta,
+  title: { absolute: DEFAULT_TITLE },
+};
+
+async function getDisplayYear(): Promise<number> {
+  "use cache";
+  return new Date().getFullYear();
+}
 
 function WorkGridFallback() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
-      {[1, 2, 3, 4].map((i) => (
-        <Skeleton key={i} width="100%" className="h-[480px] md:h-[560px] border border-black/10" />
-      ))}
+    <div className="max-w-[1440px] mx-auto px-5 md:px-10 py-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div
+        className="md:col-span-2 aspect-[16/9] border animate-pulse"
+        style={{
+          backgroundColor: "var(--theme-surface)",
+          borderColor: "var(--theme-line-subtle)",
+        }}
+      />
+      <div
+        className="aspect-[4/3] border animate-pulse"
+        style={{
+          backgroundColor: "var(--theme-surface)",
+          borderColor: "var(--theme-line-subtle)",
+        }}
+      />
+      <div
+        className="aspect-[4/3] border animate-pulse"
+        style={{
+          backgroundColor: "var(--theme-surface)",
+          borderColor: "var(--theme-line-subtle)",
+        }}
+      />
     </div>
   );
 }
 
 function TechStackFallback() {
   return (
-    <section className="w-full mt-24 md:mt-40 mb-24 md:mb-40 relative">
-      <div className="flex flex-col md:flex-row justify-between md:items-end mb-10 md:mb-16">
-        <div className="max-w-2xl">
-          <h2 className="font-sans text-[64px] md:text-[140px] leading-[0.8] tracking-tighter font-medium text-black/20">
-            TECH<br />STACK
-          </h2>
-        </div>
-        <div className="font-mono text-[13px] md:text-[14px] text-black/20 mt-6 md:mt-0 uppercase tracking-[0.08em]">
-          [ Systems & Capabilities ]
-        </div>
-      </div>
-      
-      <div className="relative border border-black/10 border-b-0 bg-white">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="flex flex-col md:grid md:grid-cols-[120px_320px_1fr] items-start md:items-stretch border-b border-black/10">
-            <div className="p-5 md:p-8 md:border-r border-black/10">
-              <Skeleton height="1rem" width="3rem" />
-            </div>
-            <div className="px-5 pb-2 md:p-8 md:border-r border-black/10 flex items-center">
-              <Skeleton height="2.5rem" width="12rem" />
-            </div>
-            <div className="px-5 pb-6 pt-2 md:p-8 flex items-center">
-              <Skeleton height="1.5rem" width="100%" className="max-w-md" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <div className="max-w-[1440px] mx-auto px-5 md:px-10 py-20 space-y-4">
+      {[1, 2, 3, 4].map((i) => (
+        <div
+          key={i}
+          className="h-20 border animate-pulse"
+          style={{
+            backgroundColor: "var(--theme-surface)",
+            borderColor: "var(--theme-line-subtle)",
+          }}
+        />
+      ))}
+    </div>
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const year = await getDisplayYear();
+
   return (
-    <div className="pt-[120px] md:pt-[140px]">
-      <Hero label="WORK"/>
+    <div
+      id="top"
+      className="w-full"
+      style={{ backgroundColor: "var(--theme-canvas)", color: "var(--theme-ink)" }}
+    >
+      <Hero year={year} />
       <Suspense fallback={<WorkGridFallback />}>
         <WorkGrid />
       </Suspense>

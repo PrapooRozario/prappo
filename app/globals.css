@@ -2,6 +2,12 @@
 
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/fraunces/500-italic.css";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/500.css";
+@import "@fontsource/hind-siliguri/600.css";
 
 @font-face {
   font-family: "Neue Montreal";
@@ -12,9 +18,80 @@
 }
 
 @theme {
-  --font-sans: "Neue Montreal", Arial, Helvetica, sans-serif;
-  --font-mono: "IBM Plex Mono", Courier, monospace;
+  --font-sans: "Neue Montreal", "Hind Siliguri", Arial, Helvetica, sans-serif;
+  --font-serif: "Fraunces", "Hind Siliguri", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "Hind Siliguri", Courier, monospace;
+  --font-bn: "Hind Siliguri", "Neue Montreal", Arial, sans-serif;
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-elevated: var(--theme-elevated);
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-line: var(--theme-line);
   --animate-shimmer: shimmer 1.5s infinite linear;
+}
+
+/* Default Aesthetic Theme: Emerald Noir & Champagne Gold */
+:root,
+html[data-theme="emerald-gold"] {
+  --theme-canvas: #071110;
+  --theme-surface: #0c1b19;
+  --theme-elevated: #122724;
+  --theme-ink: #f4f1ea;
+  --theme-muted: #98afa9;
+  --theme-accent: #dfb670;
+  --theme-accent-hover: #efd097;
+  --theme-accent-ink: #071110;
+  --theme-line: rgba(223, 182, 112, 0.16);
+  --theme-line-subtle: rgba(244, 241, 234, 0.1);
+  --theme-dot: rgba(223, 182, 112, 0.08);
+  --theme-glow: rgba(52, 211, 153, 0.08);
+  --theme-glow-secondary: rgba(223, 182, 112, 0.07);
+  --theme-mat: #f4f1ea;
+  --theme-invert-bg: #f4f1ea;
+  --theme-invert-ink: #071110;
+}
+
+/* Alternate Theme: Midnight Cobalt */
+html[data-theme="cobalt"] {
+  --theme-canvas: #060b17;
+  --theme-surface: #0b1324;
+  --theme-elevated: #111d35;
+  --theme-ink: #f0f5fc;
+  --theme-muted: #92a6c7;
+  --theme-accent: #60a5fa;
+  --theme-accent-hover: #93c5fd;
+  --theme-accent-ink: #060b17;
+  --theme-line: rgba(147, 197, 253, 0.18);
+  --theme-line-subtle: rgba(240, 245, 252, 0.1);
+  --theme-dot: rgba(147, 197, 253, 0.08);
+  --theme-glow: rgba(59, 130, 246, 0.12);
+  --theme-glow-secondary: rgba(14, 165, 233, 0.07);
+  --theme-mat: #eef4ff;
+  --theme-invert-bg: #e8f1ff;
+  --theme-invert-ink: #060b17;
+}
+
+/* Alternate Theme: Obsidian & Rose Copper */
+html[data-theme="rose-noir"] {
+  --theme-canvas: #100b0c;
+  --theme-surface: #181113;
+  --theme-elevated: #24191c;
+  --theme-ink: #f7f1ee;
+  --theme-muted: #b39fa3;
+  --theme-accent: #e5989b;
+  --theme-accent-hover: #f2b5b8;
+  --theme-accent-ink: #100b0c;
+  --theme-line: rgba(229, 152, 155, 0.18);
+  --theme-line-subtle: rgba(247, 241, 238, 0.1);
+  --theme-dot: rgba(229, 152, 155, 0.08);
+  --theme-glow: rgba(229, 152, 155, 0.1);
+  --theme-glow-secondary: rgba(244, 194, 194, 0.06);
+  --theme-mat: #f7f1ee;
+  --theme-invert-bg: #f7f1ee;
+  --theme-invert-ink: #100b0c;
 }
 
 @keyframes shimmer {
@@ -26,22 +103,59 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  background: var(--theme-canvas);
+  color: var(--theme-ink);
+}
+
+html[data-lang="bn"] {
+  font-family: "Hind Siliguri", "Neue Montreal", Arial, sans-serif;
+}
+
+html[data-lang="bn"] h1,
+html[data-lang="bn"] h2,
+html[data-lang="bn"] h3,
+html[data-lang="bn"] h4,
+html[data-lang="bn"] p,
+html[data-lang="bn"] a,
+html[data-lang="bn"] button,
+html[data-lang="bn"] span,
+html[data-lang="bn"] li,
+html[data-lang="bn"] label,
+html[data-lang="bn"] input,
+html[data-lang="bn"] textarea {
+  font-family: "Hind Siliguri", "Neue Montreal", Arial, sans-serif;
+}
+
+html[data-lang="bn"] .font-serif {
+  font-family: "Hind Siliguri", Georgia, serif;
+  font-style: normal;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  background: #ffffff;
-  color: #000000;
   overflow-x: hidden;
   max-width: 100%;
 }
 
 body {
   min-height: 100vh;
+  background: var(--theme-canvas);
+  color: var(--theme-ink);
+  font-feature-settings: "ss01" on, "cv01" on;
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 * {
   box-sizing: border-box;
+}
+
+::selection {
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
 }
 
 a {
@@ -49,15 +163,65 @@ a {
   text-decoration: none;
 }
 
-/* Hide scrollbars globally */
-::-webkit-scrollbar {
-  display: none;
+:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
 }
-* {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+
+.editorial-surface {
+  background-image: radial-gradient(var(--theme-dot) 1px, transparent 0);
+  background-size: 28px 28px;
 }
+
+.theme-border {
+  border-color: var(--theme-line-subtle);
+}
+
+.theme-border-accent {
+  border-color: var(--theme-line);
+}
+
+.theme-accent-text {
+  color: var(--theme-accent);
+}
+
+.theme-accent-bg {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-ink);
+}
+
+.theme-accent-bg:hover {
+  background-color: var(--theme-accent-hover);
+}
+
+.theme-surface-card {
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-line-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-line);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
 }
